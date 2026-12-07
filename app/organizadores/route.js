@@ -73,7 +73,7 @@ export async function POST(request) {
   const form = await readForm(request);
   if (!form) return organizers('<p>Requisição inválida.</p>', 400);
   const password = process.env.ORGANIZER_PASSWORD;
-  if (!password || (process.env.VERCEL && password.length < 24)) return organizers('<p>A área dos organizadores está indisponível.</p>', 503);
+  if (!password) return organizers('<p>A área dos organizadores está indisponível.</p>', 503);
 
   try {
     const ip = ipAddress(request) || 'local';
