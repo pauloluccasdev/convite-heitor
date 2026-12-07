@@ -1,0 +1,75 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  color: #f6f8ff;
+  background: #050c27;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% 0%, #192e7a, #050c27 66%);
+}
+main {
+  width: min(100% - 2rem, 48rem);
+  margin: auto;
+  padding: clamp(2rem, 8vh, 5rem) 0 3rem;
+}
+.back {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  color: #a9d8ff;
+  text-underline-offset: .25em;
+}
+.panel {
+  padding: clamp(1.25rem, 5vw, 2.75rem);
+  border: 1px solid #3a5089;
+  border-top: 3px solid #36def6;
+  border-radius: 1.125rem;
+  background: #101c44;
+  box-shadow: 0 1.1rem 2.6rem #02071970;
+}
+.event {
+  margin: 0 0 .6rem;
+  color: #7bedff;
+  font-weight: 700;
+}
+h1, h2 { margin: 0; line-height: 1.12; }
+h1 { font-size: clamp(1.85rem, 5vw, 3rem); letter-spacing: -.035em; }
+h2 { font-size: 1.45rem; }
+.description, .results p { color: #c2cfe9; line-height: 1.55; }
+.description { margin: .75rem 0 1.75rem; }
+label { display: block; margin-bottom: .55rem; font-weight: 650; }
+input, button { min-height: 3rem; border-radius: .65rem; font: inherit; }
+input {
+  width: 100%;
+  padding: .7rem .9rem;
+  color: #fff;
+  background: #070f2d;
+  border: 1px solid #5c75ad;
+}
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+button {
+  flex: 1 1 13rem;
+  padding: .65rem 1rem;
+  cursor: pointer;
+  font-weight: 750;
+}
+.primary { background: #ffde4d; color: #231b00; border: 1px solid #ffde4d; }
+.primary:hover { background: #ffeb85; }
+.secondary { background: #1d2e62; color: #f6f8ff; border: 1px solid #6078b0; }
+.secondary:hover { background: #2b417e; }
+:focus-visible { outline: 3px solid #52ebff; outline-offset: 3px; }
+.alert {
+  margin-top: 1rem;
+  padding: .75rem 1rem;
+  color: #ffe0e4;
+  background: #47203d;
+  border-radius: .6rem;
+}
+.alert p { margin: 0; }
+.results { margin-top: 1.25rem; }
+.table { overflow: auto; }
+table { width: 100%; border-collapse: collapse; }
+td, th { padding: .75rem; border-bottom: 1px solid #3a5089; text-align: left; }
+th { color: #a9d8ff; }

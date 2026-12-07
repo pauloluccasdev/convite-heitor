@@ -1,4 +1,4 @@
-import {database} from '../../lib/database';
+import {saveResponse} from '../../lib/responses';
 import {headers, readForm} from '../../lib/http';
 
 const choices = new Set(['Sim, estarei lá!', 'Não poderei ir']);
@@ -12,8 +12,7 @@ export async function POST(request) {
   }
 
   try {
-    const sql = database();
-    await sql`INSERT INTO respostas (nome, resposta) VALUES (${name}, ${answer})`;
+    await saveResponse(name, answer);
     return new Response(null, {status: 201, headers});
   } catch (error) {
     console.error('Falha ao registrar confirmação', error);
