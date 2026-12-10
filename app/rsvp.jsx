@@ -52,26 +52,26 @@ export default function Rsvp() {
       <form onSubmit={submit}>
         {guests.map((guest, index) => (
           <div className="guest" key={guest}>
-            <label htmlFor={`nome-${guest}`}>{index === 0 ? 'SEU NOME' : `NOME DA PESSOA ${index + 1}`}</label>
-            <div className="guest-field">
-              <input id={`nome-${guest}`} name="nome" maxLength={maxNameLength}
-                placeholder="Digite o nome completo" required disabled={sending} />
+            <div className="guest-heading">
+              <label htmlFor={`nome-${guest}`}>{index === 0 ? 'SEU NOME' : `ACOMPANHANTE ${index}`}</label>
+              {index === 0 && guests.length < maxGuests && (
+                <button type="button" className="guest-action guest-add" disabled={sending}
+                  onClick={() => setGuests(current => [...current, current.at(-1) + 1])}>
+                  <span aria-hidden="true">+</span> Adicionar acompanhante
+                </button>
+              )}
               {index > 0 && (
-                <button type="button" className="guest-button" disabled={sending}
-                  aria-label={`Remover pessoa ${index + 1}`}
+                <button type="button" className="guest-action guest-remove" disabled={sending}
+                  aria-label={`Remover acompanhante ${index}`}
                   onClick={() => setGuests(current => current.filter(id => id !== guest))}>
                   Remover
                 </button>
               )}
             </div>
+            <input id={`nome-${guest}`} name="nome" maxLength={maxNameLength}
+              placeholder="Digite o nome completo" required disabled={sending} />
           </div>
         ))}
-        {guests.length < maxGuests && (
-          <button type="button" className="guest-button guest-add" disabled={sending}
-            onClick={() => setGuests(current => [...current, current.at(-1) + 1])}>
-            + Adicionar pessoa
-          </button>
-        )}
         <label id="resposta">{guests.length === 1 ? 'VOCÊ VAI?' : 'QUAL É A RESPOSTA DO GRUPO?'}</label>
         <div className="choices" role="group" aria-labelledby="resposta">
           {choices.map(choice => (
