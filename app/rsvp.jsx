@@ -1,6 +1,7 @@
 'use client';
 
 import {useState} from 'react';
+import {maxGuests, maxNameLength} from '../lib/rsvp-limits';
 
 const choices = [
   {value: 'Sim, estarei lá!', label: 'SIM, VOU!', style: 'yes'},
@@ -8,6 +9,7 @@ const choices = [
 ];
 
 export default function Rsvp() {
+  const [guests, setGuests] = useState([0]);
   const [answer, setAnswer] = useState('');
   const [message, setMessage] = useState('');
   const [sending, setSending] = useState(false);
@@ -19,18 +21,24 @@ export default function Rsvp() {
       return;
     }
     const form = event.currentTarget;
-    const data = new FormData(form);
+    const data = new URLSearchParams(new FormData(form));
+    if (data.getAll('nome').some(name => !name.trim())) {
+      setMessage('Preencha o nome de cada pessoa.');
+      return;
+    }
+    data.set('resposta', answer);
     setSending(true);
     setMessage('Enviando…');
     try {
       const response = await fetch('/respostas', {
         method: 'POST',
-        body: new URLSearchParams({nome: data.get('nome'), resposta: answer})
+        body: data
       });
       if (!response.ok) throw new Error();
       form.reset();
+      setGuests([0]);
       setAnswer('');
-      setMessage('Resposta registrada! Obrigado 💙');
+      setMessage(guests.length === 1 ? 'Resposta registrada! Obrigado 💙' : 'Respostas registradas! Obrigado 💙');
     } catch {
       setMessage('Não foi possível registrar sua resposta. Tente novamente.');
     } finally {
@@ -42,14 +50,34 @@ export default function Rsvp() {
     <section className="form-area">
       <h2>Confirme sua presença</h2>
       <form onSubmit={submit}>
-        <label htmlFor="nome">SEU NOME</label>
-        <input id="nome" name="nome" maxLength={90} placeholder="Digite seu nome completo" required />
-        <label id="resposta">VOCÊ VAI?</label>
+        {guests.map((guest, index) => (
+          <div className="guest" key={guest}>
+            <label htmlFor={`nome-${guest}`}>{index === 0 ? 'SEU NOME' : `NOME DA PESSOA ${index + 1}`}</label>
+            <div className="guest-field">
+              <input id={`nome-${guest}`} name="nome" maxLength={maxNameLength}
+                placeholder="Digite o nome completo" required disabled={sending} />
+              {index > 0 && (
+                <button type="button" className="guest-button" disabled={sending}
+                  aria-label={`Remover pessoa ${index + 1}`}
+                  onClick={() => setGuests(current => current.filter(id => id !== guest))}>
+                  Remover
+                </button>
+              )}
+            </div>
+          </div>
+        ))}
+        {guests.length < maxGuests && (
+          <button type="button" className="guest-button guest-add" disabled={sending}
+            onClick={() => setGuests(current => [...current, current.at(-1) + 1])}>
+            + Adicionar pessoa
+          </button>
+        )}
+        <label id="resposta">{guests.length === 1 ? 'VOCÊ VAI?' : 'QUAL É A RESPOSTA DO GRUPO?'}</label>
         <div className="choices" role="group" aria-labelledby="resposta">
           {choices.map(choice => (
             <button key={choice.value} type="button"
               className={`choice ${choice.style}${answer === choice.value ? ' active' : ''}`}
-              aria-pressed={answer === choice.value} onClick={() => setAnswer(choice.value)}>
+              aria-pressed={answer === choice.value} disabled={sending} onClick={() => setAnswer(choice.value)}>
               {choice.label}
             </button>
           ))}
